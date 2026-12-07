@@ -43,6 +43,8 @@ Copyright (c) .NET Foundation. All rights reserved.
     <HideWarningsAndErrors Condition=" '$(HideWarningsAndErrors)' == '' ">false</HideWarningsAndErrors>
     <!-- Recurse by default -->
     <RestoreRecursive Condition=" '$(RestoreRecursive)' == '' ">true</RestoreRecursive>
+    <!-- dnvlf: .NET MSBuild restores packages.config projects by default, as Visual Studio does on Windows. -->
+    <RestorePackagesConfig Condition=" '$(RestorePackagesConfig)' == '' and '$(MSBuildRuntimeType)' == 'Core' ">true</RestorePackagesConfig>
     <RestoreUseSkipNonexistentTargets Condition=" '$(RestoreUseSkipNonexistentTargets)' == '' ">true</RestoreUseSkipNonexistentTargets>
     <!-- RuntimeIdentifier compatibility check -->
     <ValidateRuntimeIdentifierCompatibility Condition=" '$(ValidateRuntimeIdentifierCompatibility)' == '' ">false</ValidateRuntimeIdentifierCompatibility>

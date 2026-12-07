@@ -19,7 +19,7 @@ using NuGet.ProjectModel;
 using NuGet.Protocol;
 using NuGet.Protocol.Core.Types;
 
-#if IS_DESKTOP
+#if IS_DESKTOP || IS_CORECLR // dnvlf: packages.config restore on .NET MSBuild too
 using System.Collections.Concurrent;
 using System.Xml;
 using System.Xml.Linq;
@@ -161,7 +161,7 @@ namespace NuGet.Build.Tasks
                 var restoreSummaries = new List<RestoreSummary>();
                 var providerCache = new RestoreCommandProvidersCache();
 
-#if IS_DESKTOP
+#if IS_DESKTOP || IS_CORECLR
                 if (restorePC && dependencyGraphSpec.Projects.Any(i => i.RestoreMetadata.ProjectStyle == ProjectStyle.PackagesConfig))
                 {
                     var v2RestoreResult = await PerformNuGetV2RestoreAsync(log, dependencyGraphSpec, noCache, disableParallel, interactive);
@@ -385,7 +385,7 @@ namespace NuGet.Build.Tasks
             return packagesConfigPath != null;
         }
 
-#if IS_DESKTOP
+#if IS_DESKTOP || IS_CORECLR
         private static async Task<RestoreSummary> PerformNuGetV2RestoreAsync(Common.ILogger log, DependencyGraphSpec dgFile, bool noCache, bool disableParallel, bool interactive)
         {
             string globalPackageFolder = null;
